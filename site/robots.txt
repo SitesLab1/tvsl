@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://siteslab1.github.io/tvsl/sitemap.xml

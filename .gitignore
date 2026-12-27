@@ -1,0 +1,6 @@
+# o repositório é público: anotações, originais e referências ficam só no computador
+*.md
+imagens-originais/
+referencias/
+tools/*.py
+graphify-out/

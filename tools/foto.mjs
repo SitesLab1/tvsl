@@ -1,0 +1,22 @@
+// Fotografa o site no Chrome sem janela. Uso: node tools/foto.mjs <largura> <altura> <pasta> <rolagem|#id>... [--calmo] [--rato=x,y] [--raiz=pasta]
+import { spawn } from 'node:child_process'; import { mkdtempSync, writeFileSync, mkdirSync, readFileSync } from 'node:fs';
+import { tmpdir } from 'node:os'; import { join, extname, resolve } from 'node:path'; import http from 'node:http';
+const a = process.argv.slice(2), calmo = a.includes('--calmo'), rato = (a.find(x => x.startsWith('--rato=')) || '').slice(7).split(',').map(Number); const [L, A, dir, ...pos] = a.filter(x => !x.startsWith('--'));
+const raiz = resolve(import.meta.dirname, (a.find(x => x.startsWith('--raiz=')) || '--raiz=../site').slice(7)), tipos = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.webp': 'image/webp', '.mp4': 'video/mp4', '.woff2': 'font/woff2', '.svg': 'image/svg+xml' };
+const srv = http.createServer((q, r) => { try { let p = q.url.split('?')[0]; if (p.endsWith('/')) p += 'index.html'; const b = readFileSync(join(raiz, p)); const tipo = tipos[extname(p)] || 'application/octet-stream', f = /bytes=(\d+)-(\d*)/.exec(q.headers.range || ''); if (f) { const i = +f[1], j = f[2] ? +f[2] : b.length - 1; r.writeHead(206, { 'content-type': tipo, 'accept-ranges': 'bytes', 'content-range': `bytes ${i}-${j}/${b.length}` }); r.end(b.subarray(i, j + 1)); } else { r.writeHead(200, { 'content-type': tipo, 'accept-ranges': 'bytes' }); r.end(b); } } catch { r.writeHead(404); r.end(); } });
+await new Promise(k => srv.listen(0, '127.0.0.1', k)); const url = `http://127.0.0.1:${srv.address().port}/`;
+const ch = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', '--remote-debugging-port=0', '--mute-audio', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required', '--user-data-dir=' + mkdtempSync(join(tmpdir(), 'dc-')), 'about:blank']);
+const ws = await new Promise(k => { let s = ''; ch.stderr.on('data', d => { s += d; const m = s.match(/ws:\/\/\S+/); if (m) k(m[0]); }); });
+const lista = await (await fetch(`http://${new URL(ws).host}/json`)).json(); const s = new WebSocket(lista.find(t => t.type === 'page').webSocketDebuggerUrl); await new Promise(k => s.onopen = k);
+let n = 0; const esp = new Map(); s.onmessage = e => { const m = JSON.parse(e.data); if (m.id) { esp.get(m.id)(m.result); } else if (m.method === 'Runtime.consoleAPICalled' && m.params.type === 'error') console.log('CONSOLE', m.params.args.map(x => x.value).join(' ')); else if (m.method === 'Runtime.exceptionThrown') console.log('ERRO JS', JSON.stringify(m.params.exceptionDetails.exception?.description)); };
+const c = (method, params = {}) => new Promise(k => { esp.set(++n, k); s.send(JSON.stringify({ id: n, method, params })); }); const dorme = t => new Promise(k => setTimeout(k, t));
+const js = async x => (await c('Runtime.evaluate', { expression: x, returnByValue: true, awaitPromise: true })).result?.value;
+await c('Runtime.enable'); await c('Page.enable'); await c('Emulation.setDeviceMetricsOverride', { width: +L, height: +A, deviceScaleFactor: 1, mobile: +L < 800 });
+if (calmo) await c('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+await c('Page.navigate', { url: url + ((a.find(x => x.startsWith('--pagina=')) || '').slice(9)) }); await dorme(2500); mkdirSync(dir, { recursive: true });
+for (const [i, p] of pos.entries()) {
+  await js(p.startsWith('#') ? `document.querySelector('${p}').scrollIntoView({behavior:'instant'})` : `scrollTo({top:${p}*innerHeight,behavior:'instant'})`); if (rato.length > 1) for (let k = 5; k >= 0; k--) await c('Input.dispatchMouseEvent', { type: 'mouseMoved', x: rato[0] - k * 10, y: rato[1] }); const jsx = (a.find(x => x.startsWith('--js=')) || '').slice(5); if (jsx) await js(jsx); await dorme(+(a.find(x => x.startsWith('--espera=')) || '--espera=1600').slice(9));
+  const f = join(dir, `${L}-${i}.png`); writeFileSync(f, Buffer.from((await c('Page.captureScreenshot', { format: 'png' })).data, 'base64')); console.log(f);
+}
+console.log(await js(`JSON.stringify({sobra:document.documentElement.scrollWidth-innerWidth,altura:document.body.scrollHeight,h1:document.querySelectorAll('h1').length,quebradas:[...document.images].filter(i=>i.complete&&!i.naturalWidth).length,video:[document.querySelector('video')?.readyState,document.querySelector('video')?.currentTime],fontes:[...document.fonts].map(f=>f.family+' '+f.status)})`));
+ch.kill(); srv.close(); process.exit(0);

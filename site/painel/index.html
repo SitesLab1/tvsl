@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Painel da TVSL</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#10161f">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://api.github.com; img-src 'self' blob: data: https:; media-src 'self' blob: https:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="../img/marca/icone-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="painel.css">
+</head>
+<body>
+<header class="alto"><a class="marca" href="#inicio"><img src="../img/marca/tvsl.webp" width="640" height="414" alt="TVSL"><span>Painel</span></a><a class="ver" href="../" target="_blank" rel="noopener">Ver o site</a></header>
+<main id="tela" tabindex="-1"><p class="espera">Abrindo o painel…</p></main>
+<div class="barra" hidden><div><b data-quantas></b><button type="button" class="linha" data-descartar>Descartar</button></div><button type="button" class="botao" data-publicar>Publicar</button></div>
+<dialog></dialog>
+<p class="recado" role="status"></p>
+<noscript><p class="espera">O painel precisa do JavaScript ligado.</p></noscript>
+<script src="dados.js"></script><script src="painel.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+# TVSL
+
+> A TVSL (TV Sites Lab) publica novelinhas curtas, em partes, para assistir de graça e sem cadastro. Quem oferece é a Sites Lab, que cria sites para todo tipo de negócio.
+
+## Novelas
+- [Ninguém vai te achar](https://siteslab1.github.io/tvsl/ninguem-vai-te-achar/): Depois de 50 anos cortando cabelo, a Nanda é mandada embora com a cliente ainda na cadeira. Ela precisa recomeçar, só que as clientes procuram por ela e não encontram nada.
+  - [Parte 1: Seu tempo já passou](https://siteslab1.github.io/tvsl/ninguem-vai-te-achar/parte-1/): A Verônica demite a Nanda no meio de um corte. Em casa, a filha espera com uma notícia boa, e a Nanda não tem coragem de contar a dela.
+  - [Parte 2: A noiva](https://siteslab1.github.io/tvsl/ninguem-vai-te-achar/parte-2/): A filha quer largar a faculdade para ajudar em casa. No salão, uma noiva confia nas fotos erradas a poucos dias do casamento.
+  - [Parte 3: A última parte](https://siteslab1.github.io/tvsl/ninguem-vai-te-achar/parte-3/): O casamento está chegando, e a noiva ainda procura quem possa salvar o cabelo dela.
+
+## Mais
+- [Todas as novelas](https://siteslab1.github.io/tvsl/novelas/)
+- [Novidades](https://siteslab1.github.io/tvsl/novidades/)
+- [Instagram](https://www.instagram.com/siteslabstv/)
+- [TikTok](https://www.tiktok.com/@tvsl65)
+- [Sites Lab](https://siteslab1.github.io/sites-lab/)

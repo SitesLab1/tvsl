@@ -1,0 +1,31 @@
+name: Receber envio do painel
+on:
+  push:
+    branches: ['envio/**']
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: envio
+  cancel-in-progress: false
+jobs:
+  montar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      ENVIO: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: node tools/envio.mjs monta
+      # publicar só pode sair do galho main, por isso é outra tarefa
+      - run: gh workflow run publicar.yml --ref main -f envio="$ENVIO"
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - if: failure()
+        run: node tools/envio.mjs falhou
