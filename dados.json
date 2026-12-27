@@ -10,28 +10,116 @@
     "codigoAcessos": "",
     "codigoAvisos": ""
   },
-  "proxima": { "previsao": "2026-12-28T14:00:00-03:00", "texto": "A próxima novelinha da TVSL já está sendo feita." },
+  "proxima": {
+    "previsao": "2026-12-28T16:00:00-03:00",
+    "texto": "A próxima novelinha da TVSL já está sendo feita."
+  },
   "novelas": [
     {
-      "slug": "ninguem-vai-te-achar", "titulo": "Ninguém vai te achar", "publicada": true, "temas": ["família", "trabalho"],
+      "slug": "ninguem-vai-te-achar",
+      "titulo": "Ninguém vai te achar",
+      "publicada": true,
+      "temas": [
+        "família",
+        "trabalho"
+      ],
       "resumo": "Depois de 50 anos cortando cabelo, a Nanda é mandada embora com a cliente ainda na cadeira. Ela precisa recomeçar, só que as clientes procuram por ela e não encontram nada.",
       "capa": "img/capas/parte-1.webp",
-      "temporadas": [{ "numero": 1, "partes": [
-        { "slug": "parte-1", "titulo": "Seu tempo já passou", "resumo": "A Verônica demite a Nanda no meio de um corte. Em casa, a filha espera com uma notícia boa, e a Nanda não tem coragem de contar a dela.", "video": "videos/ninguem-vai-te-achar/parte-1.mp4", "capa": "img/capas/parte-1.webp", "trecho": "videos/trechos/parte-1.mp4", "cena": "img/cenas/cena-1.webp", "cenaEmPe": "img/cenas/cena-1-em-pe.webp", "compartilhar": "img/compartilhar/parte-1.jpg", "legenda": "legendas/ninguem-vai-te-achar-parte-1.vtt", "segundos": 85, "data": "", "publicada": true },
-        { "slug": "parte-2", "titulo": "A noiva", "resumo": "A filha quer largar a faculdade para ajudar em casa. No salão, uma noiva confia nas fotos erradas a poucos dias do casamento.", "video": "videos/ninguem-vai-te-achar/parte-2.mp4", "capa": "img/capas/parte-2.webp", "trecho": "videos/trechos/parte-2.mp4", "cena": "img/cenas/cena-2.webp", "cenaEmPe": "img/cenas/cena-2-em-pe.webp", "compartilhar": "img/compartilhar/parte-2.jpg", "legenda": "", "segundos": 94, "data": "", "publicada": true },
-        { "slug": "parte-3", "titulo": "A última parte", "resumo": "O casamento está chegando, e a noiva ainda procura quem possa salvar o cabelo dela.", "video": "videos/ninguem-vai-te-achar/parte-3.mp4", "capa": "img/capas/parte-3.webp", "trecho": "videos/trechos/parte-3.mp4", "cena": "img/cenas/cena-3.webp", "cenaEmPe": "img/cenas/cena-3-em-pe.webp", "compartilhar": "img/compartilhar/parte-3.jpg", "legenda": "", "segundos": 111, "data": "2026-12-26", "publicada": true }
-      ] }],
+      "temporadas": [
+        {
+          "numero": 1,
+          "partes": [
+            {
+              "slug": "parte-1",
+              "titulo": "Seu tempo já passou",
+              "resumo": "A Verônica demite a Nanda no meio de um corte. Em casa, a filha espera com uma notícia boa, e a Nanda não tem coragem de contar a dela.",
+              "video": "videos/ninguem-vai-te-achar/parte-1.mp4",
+              "capa": "img/capas/parte-1.webp",
+              "trecho": "videos/trechos/parte-1.mp4",
+              "cena": "img/cenas/cena-1.webp",
+              "cenaEmPe": "img/cenas/cena-1-em-pe.webp",
+              "compartilhar": "img/compartilhar/parte-1.jpg",
+              "legenda": "legendas/ninguem-vai-te-achar-parte-1.vtt",
+              "segundos": 85,
+              "data": "",
+              "publicada": true
+            },
+            {
+              "slug": "parte-2",
+              "titulo": "A noiva",
+              "resumo": "A filha quer largar a faculdade para ajudar em casa. No salão, uma noiva confia nas fotos erradas a poucos dias do casamento.",
+              "video": "videos/ninguem-vai-te-achar/parte-2.mp4",
+              "capa": "img/capas/parte-2.webp",
+              "trecho": "videos/trechos/parte-2.mp4",
+              "cena": "img/cenas/cena-2.webp",
+              "cenaEmPe": "img/cenas/cena-2-em-pe.webp",
+              "compartilhar": "img/compartilhar/parte-2.jpg",
+              "legenda": "",
+              "segundos": 94,
+              "data": "",
+              "publicada": true
+            },
+            {
+              "slug": "parte-3",
+              "titulo": "A última parte",
+              "resumo": "O casamento está chegando, e a noiva ainda procura quem possa salvar o cabelo dela.",
+              "video": "videos/ninguem-vai-te-achar/parte-3.mp4",
+              "capa": "img/capas/parte-3.webp",
+              "trecho": "videos/trechos/parte-3.mp4",
+              "cena": "img/cenas/cena-3.webp",
+              "cenaEmPe": "img/cenas/cena-3-em-pe.webp",
+              "compartilhar": "img/compartilhar/parte-3.jpg",
+              "legenda": "",
+              "segundos": 111,
+              "data": "2026-12-26",
+              "publicada": true
+            }
+          ]
+        }
+      ],
       "personagens": [
-        { "nome": "Nanda", "texto": "Cabeleireira há 50 anos. Conhece cada cliente pelo nome.", "imagem": "img/personagens/nanda.webp" },
-        { "nome": "Verônica", "texto": "Herdou o salão da mãe e acha que a Nanda ficou velha para ele.", "imagem": "img/personagens/veronica.webp" },
-        { "nome": "Lívia", "texto": "Filha da Nanda. Acabou de passar na faculdade.", "imagem": "img/personagens/livia.webp" },
-        { "nome": "Téo", "texto": "Ajudante do salão. Vê tudo e tem medo de falar.", "imagem": "img/personagens/teo.webp" },
-        { "nome": "Sônia", "texto": "Cliente fiel, daquelas que só cortam com a Nanda.", "imagem": "img/personagens/sonia.webp" },
-        { "nome": "Camila", "texto": "Vai casar em poucos dias e acreditou nas fotos do salão.", "imagem": "img/personagens/camila.webp" }
+        {
+          "nome": "Nanda",
+          "texto": "Cabeleireira há 50 anos. Conhece cada cliente pelo nome.",
+          "imagem": "img/personagens/nanda.webp"
+        },
+        {
+          "nome": "Verônica",
+          "texto": "Herdou o salão da mãe e acha que a Nanda ficou velha para ele.",
+          "imagem": "img/personagens/veronica.webp"
+        },
+        {
+          "nome": "Lívia",
+          "texto": "Filha da Nanda. Acabou de passar na faculdade.",
+          "imagem": "img/personagens/livia.webp"
+        },
+        {
+          "nome": "Téo",
+          "texto": "Ajudante do salão. Vê tudo e tem medo de falar.",
+          "imagem": "img/personagens/teo.webp"
+        },
+        {
+          "nome": "Sônia",
+          "texto": "Cliente fiel, daquelas que só cortam com a Nanda.",
+          "imagem": "img/personagens/sonia.webp"
+        },
+        {
+          "nome": "Camila",
+          "texto": "Vai casar em poucos dias e acreditou nas fotos do salão.",
+          "imagem": "img/personagens/camila.webp"
+        }
       ]
     }
   ],
   "novidades": [
-    { "slug": "ninguem-vai-te-achar-completa", "data": "2026-12-26", "titulo": "As três partes de “Ninguém vai te achar” estão no ar", "texto": "Dá para ver a história da Nanda inteira, do começo ao fim, em menos de cinco minutos.", "imagem": "img/cenas/cena-3.webp", "imagemEmPe": "img/cenas/cena-3-em-pe.webp", "link": "ninguem-vai-te-achar/" }
+    {
+      "slug": "ninguem-vai-te-achar-completa",
+      "data": "2026-12-26",
+      "titulo": "As três partes de “Ninguém vai te achar” estão no ar",
+      "texto": "Dá para ver a história da Nanda inteira, do começo ao fim, em menos de cinco minutos.",
+      "imagem": "img/cenas/cena-3.webp",
+      "imagemEmPe": "img/cenas/cena-3-em-pe.webp",
+      "link": "ninguem-vai-te-achar/"
+    }
   ]
 }
